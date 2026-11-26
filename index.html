@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoramento de Motores Industriais | v1.0.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span>Monitoramento de Motores Industriais</span>
+        <span class="version-badge">v1.0.0</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#parametros">Parâmetros</a>
+        <a href="#simulacao">Telemetria</a>
+        <a href="#codigo">Código Python</a>
+        <a href="https://github.com/Ruaro-dev/monitor-motores-python" target="_blank" rel="noopener noreferrer" class="btn-github">
+          GitHub ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Telemetria &amp; Manutenção Preditiva em Python</span>
+        <h1>Sistema de Monitoramento de Motores Industriais</h1>
+        <p class="hero-subtitle">
+          Solução leve e modular desenvolvida em Python puro para validação de sensores, diagnóstico automatizado de falhas operacionais, estatísticas de planta e geração de planos de manutenção preventiva.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/Ruaro-dev/monitor-motores-python" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Acessar Repositório no GitHub
+          </a>
+          <a href="#codigo" class="btn btn-secondary">Ver Código-Fonte</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explicação Técnica / Arquitetura -->
+    <section id="arquitetura" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explicação Técnica</h2>
+          <p>Pipeline de processamento dividido em cinco etapas desacopladas para garantir confiabilidade dos dados de chão de fábrica.</p>
+        </div>
+
+        <div class="grid-cards">
+          <article class="card">
+            <div class="card-step">01</div>
+            <h3>Sanitização e Validação</h3>
+            <p>
+              As funções <code>validar_leitura()</code> e <code>obter_leituras_validas()</code> verificam a integridade estrutural dos pacotes recebidos, descartando registros com campos ausentes, valores nulos ou leituras fisicamente impossíveis (negativas).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-step">02</div>
+            <h3>Motor de Regras e Severidade</h3>
+            <p>
+              <code>analisar_alertas()</code> cruza temperatura, corrente, vibração e rotação contra os limites nominais. A criticidade é classificada dinamicamente em <strong>NORMAL</strong> (0 alertas), <strong>ATENÇÃO</strong> (1 alerta) ou <strong>CRÍTICO</strong> (2 ou mais alertas simultâneos).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-step">03</div>
+            <h3>Indicadores Consolidados</h3>
+            <p>
+              <code>calcular_estatisticas()</code> agrega a telemetria dos equipamentos ativos, calculando média térmica, corrente média da linha, potência instalada total em kW e identificando o ativo com maior estresse térmico.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-step">04</div>
+            <h3>Plano de Manutenção</h3>
+            <p>
+              <code>gerar_plano_manutencao()</code> prioriza as ordens de serviço com base na severidade detectada: parada imediata para motores críticos, inspeção programada para alertas isolados e rotina padrão para unidades estáveis.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parâmetros Monitorados -->
+    <section id="parametros" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Parâmetros Monitorados &amp; Limites Operacionais</h2>
+          <p>Thresholds configurados no dicionário global <code>LIMITES</code> para disparo automático de diagnósticos.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Variável Física</th>
+                <th>Chave no Código</th>
+                <th>Faixa Segura</th>
+                <th>Alerta Gerado</th>
+                <th>Impacto Operacional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Temperatura</strong></td>
+                <td><code>temperatura_max</code></td>
+                <td>0.0 °C — 80.0 °C</td>
+                <td>Superaquecimento</td>
+                <td>Degradação do isolamento das bobinas e perda de lubrificação.</td>
+              </tr>
+              <tr>
+                <td><strong>Corrente Elétrica</strong></td>
+                <td><code>corrente_max</code></td>
+                <td>0.0 A — 18.5 A</td>
+                <td>Sobrecorrente</td>
+                <td>Sobrecarga mecânica no eixo ou desequilíbrio entre fases.</td>
+              </tr>
+              <tr>
+                <td><strong>Vibração Mecânica</strong></td>
+                <td><code>vibracao_max</code></td>
+                <td>0.0 mm/s — 4.5 mm/s</td>
+                <td>Vibração elevada</td>
+                <td>Desalinhamento de acoplamento, folga ou desgaste em rolamentos.</td>
+              </tr>
+              <tr>
+                <td><strong>Velocidade (RPM)</strong></td>
+                <td><code>rpm_min</code> / <code>rpm_max</code></td>
+                <td>1400 — 1800 RPM</td>
+                <td>Rotação fora da faixa</td>
+                <td>Escorregamento excessivo ou falha no inversor de frequência.</td>
+              </tr>
+              <tr>
+                <td><strong>Potência Nominal</strong></td>
+                <td><code>potencia_kw</code></td>
+                <td>Dado cadastral (kW)</td>
+                <td>— (Métrica de carga)</td>
+                <td>Cálculo da demanda energética total da planta monitorada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amostra de Telemetria (Baseada nos dados do script) -->
+    <section id="simulacao" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Diagnóstico da Amostra Atual</h2>
+          <p>Resultado do processamento das 4 leituras cadastradas em <code>LEITURAS_MOTORES</code> (Potência total: <strong>31.5 kW</strong> | Temp. média: <strong>72.58 °C</strong>).</p>
+        </div>
+
+        <div class="motors-grid">
+          <div class="motor-card status-normal">
+            <div class="motor-header">
+              <div>
+                <span class="motor-id">MTR-01</span>
+                <span class="motor-sector">Estamparia</span>
+              </div>
+              <span class="badge badge-normal">NORMAL</span>
+            </div>
+            <ul class="metrics-list">
+              <li><span>Temperatura:</span> <strong>68.4 °C</strong></li>
+              <li><span>Corrente:</span> <strong>14.2 A</strong></li>
+              <li><span>Vibração:</span> <strong>2.1 mm/s</strong></li>
+              <li><span>Rotação:</span> <strong>1750 RPM</strong></li>
+            </ul>
+            <p class="motor-action">Ação: Operação estável</p>
+          </div>
+
+          <div class="motor-card status-critical">
+            <div class="motor-header">
+              <div>
+                <span class="motor-id">MTR-02</span>
+                <span class="motor-sector">Usinagem</span>
+              </div>
+              <span class="badge badge-critical">CRÍTICO</span>
+            </div>
+            <ul class="metrics-list">
+              <li><span>Temperatura:</span> <strong class="val-alert">84.7 °C</strong></li>
+              <li><span>Corrente:</span> <strong class="val-alert">19.3 A</strong></li>
+              <li><span>Vibração:</span> <strong class="val-alert">5.2 mm/s</strong></li>
+              <li><span>Rotação:</span> <strong>1690 RPM</strong></li>
+            </ul>
+            <p class="motor-action">Ação: Parada imediata (3 alertas)</p>
+          </div>
+
+          <div class="motor-card status-warning">
+            <div class="motor-header">
+              <div>
+                <span class="motor-id">MTR-03</span>
+                <span class="motor-sector">Bobinagem</span>
+              </div>
+              <span class="badge badge-warning">ATENÇÃO</span>
+            </div>
+            <ul class="metrics-list">
+              <li><span>Temperatura:</span> <strong>76.2 °C</strong></li>
+              <li><span>Corrente:</span> <strong>17.8 A</strong></li>
+              <li><span>Vibração:</span> <strong class="val-warn">4.7 mm/s</strong></li>
+              <li><span>Rotação:</span> <strong>1520 RPM</strong></li>
+            </ul>
+            <p class="motor-action">Ação: Inspeção programada (1 alerta)</p>
+          </div>
+
+          <div class="motor-card status-normal">
+            <div class="motor-header">
+              <div>
+                <span class="motor-id">MTR-04</span>
+                <span class="motor-sector">Pintura</span>
+              </div>
+              <span class="badge badge-normal">NORMAL</span>
+            </div>
+            <ul class="metrics-list">
+              <li><span>Temperatura:</span> <strong>61.0 °C</strong></li>
+              <li><span>Corrente:</span> <strong>11.5 A</strong></li>
+              <li><span>Vibração:</span> <strong>1.8 mm/s</strong></li>
+              <li><span>Rotação:</span> <strong>1780 RPM</strong></li>
+            </ul>
+            <p class="motor-action">Ação: Operação estável</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Código-fonte Python -->
+    <section id="codigo" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Código-Fonte Python Organizado</h2>
+          <p>Estruturado em constantes globais, validação, regras de diagnóstico, estatísticas, relatórios e ponto de entrada único.</p>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span class="file-name">monitor_motores.py</span>
+            <button type="button" id="copy-btn" class="btn-copy">Copiar código</button>
+          </div>
+          <pre><code id="python-code">from datetime import datetime
+
+# ==============================================================================
+# 1. CONFIGURAÇÕES E DADOS DE TELEMETRIA
+# ==============================================================================
+SISTEMA_NOME = "Monitoramento de Motores Industriais"
+VERSAO = "1.0.0"
+
+LIMITES = {
+    "temperatura_max": 80.0,
+    "corrente_max": 18.5,
+    "vibracao_max": 4.5,
+    "rpm_min": 1400,
+    "rpm_max": 1800,
+}
+
+LEITURAS_MOTORES = [
+    {"id": "MTR-01", "setor": "Estamparia", "temperatura": 68.4, "corrente": 14.2, "vibracao": 2.1, "rpm": 1750, "potencia_kw": 7.5},
+    {"id": "MTR-02", "setor": "Usinagem",   "temperatura": 84.7, "corrente": 19.3, "vibracao": 5.2, "rpm": 1690, "potencia_kw": 11.0},
+    {"id": "MTR-03", "setor": "Bobinagem",  "temperatura": 76.2, "corrente": 17.8, "vibracao": 4.7, "rpm": 1520, "potencia_kw": 5.5},
+    {"id": "MTR-04", "setor": "Pintura",    "temperatura": 61.0, "corrente": 11.5, "vibracao": 1.8, "rpm": 1780, "potencia_kw": 7.5},
+]
+
+
+# ==============================================================================
+# 2. VALIDAÇÃO DE LEITURAS
+# ==============================================================================
+def validar_leitura(motor):
+    campos_obrigatorios = ["id", "setor", "temperatura", "corrente", "vibracao", "rpm", "potencia_kw"]
+    for campo in campos_obrigatorios:
+        if campo not in motor or motor[campo] is None:
+            return False
+    if motor["temperatura"] &lt; 0 or motor["corrente"] &lt; 0 or motor["vibracao"] &lt; 0 or motor["rpm"] &lt; 0:
+        return False
+    return True
+
+
+def obter_leituras_validas(lista_motores):
+    return [m for m in lista_motores if validar_leitura(m)]
+
+
+# ==============================================================================
+# 3. ANÁLISE DE ALERTAS E ESTATÍSTICAS
+# ==============================================================================
+def analisar_alertas(motor):
+    alertas = []
+    if motor["temperatura"] &gt; LIMITES["temperatura_max"]:
+        alertas.append(f"Superaquecimento ({motor['temperatura']:.1f} C)")
+    if motor["corrente"] &gt; LIMITES["corrente_max"]:
+        alertas.append(f"Sobrecorrente ({motor['corrente']:.1f} A)")
+    if motor["vibracao"] &gt; LIMITES["vibracao_max"]:
+        alertas.append(f"Vibracao elevada ({motor['vibracao']:.1f} mm/s)")
+    if motor["rpm"] &lt; LIMITES["rpm_min"] or motor["rpm"] &gt; LIMITES["rpm_max"]:
+        alertas.append(f"Rotacao fora da faixa ({motor['rpm']} RPM)")
+
+    if len(alertas) == 0:
+        status = "NORMAL"
+    elif len(alertas) == 1:
+        status = "ATENCAO"
+    else:
+        status = "CRITICO"
+
+    return status, alertas
+
+
+def calcular_estatisticas(motores):
+    total = len(motores)
+    if total == 0:
+        return {}
+
+    temp_media = sum(m["temperatura"] for m in motores) / total
+    corrente_media = sum(m["corrente"] for m in motores) / total
+    potencia_total = sum(m["potencia_kw"] for m in motores)
+    maior_temp = max(motores, key=lambda m: m["temperatura"])
+
+    return {
+        "total_motores": total,
+        "temperatura_media": round(temp_media, 2),
+        "corrente_media": round(corrente_media, 2),
+        "potencia_total_kw": round(potencia_total, 2),
+        "motor_mais_quente": maior_temp["id"],
+    }
+
+
+def gerar_plano_manutencao(motores):
+    plano = {"CRITICO": [], "ATENCAO": [], "NORMAL": []}
+    for motor in motores:
+        status, alertas = analisar_alertas(motor)
+        plano[status].append({
+            "id": motor["id"],
+            "setor": motor["setor"],
+            "ocorrencias": len(alertas),
+        })
+    return plano
+
+
+# ==============================================================================
+# 4. EXIBIÇÃO DE RELATÓRIOS NO TERMINAL
+# ==============================================================================
+def exibir_painel(motores):
+    print("=" * 64)
+    print(f"{SISTEMA_NOME} - v{VERSAO}")
+    print(f"Data/Hora da leitura: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}")
+    print("=" * 64)
+
+    for motor in motores:
+        status, alertas = analisar_alertas(motor)
+        print(
+            f"[{status:&lt;7}] {motor['id']} ({motor['setor']}) | "
+            f"Temp: {motor['temperatura']} C | Corr: {motor['corrente']} A | "
+            f"Vib: {motor['vibracao']} mm/s | RPM: {motor['rpm']}"
+        )
+        for alerta in alertas:
+            print(f"  -&gt; Alerta: {alerta}")
+
+    stats = calcular_estatisticas(motores)
+    print("-" * 64)
+    print(
+        f"Resumo: {stats['total_motores']} motores | "
+        f"Temp. media: {stats['temperatura_media']} C | "
+        f"Corr. media: {stats['corrente_media']} A | "
+        f"Potencia total: {stats['potencia_total_kw']} kW | "
+        f"Maior temp.: {stats['motor_mais_quente']}"
+    )
+    print("=" * 64)
+
+
+def exibir_manutencao(motores):
+    plano = gerar_plano_manutencao(motores)
+    print("\nPLANO DE MANUTENCAO PREVENTIVA:")
+    print(f" - Parada imediata (CRITICO): {[m['id'] for m in plano['CRITICO']]}")
+    print(f" - Inspecao programada (ATENCAO): {[m['id'] for m in plano['ATENCAO']]}")
+    print(f" - Operacao estavel (NORMAL): {[m['id'] for m in plano['NORMAL']]}")
+
+
+# ==============================================================================
+# 5. EXECUÇÃO PRINCIPAL
+# ==============================================================================
+if __name__ == "__main__":
+    motores_validos = obter_leituras_validas(LEITURAS_MOTORES)
+    exibir_painel(motores_validos)
+    exibir_manutencao(motores_validos)</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>Monitoramento de Motores Industriais</strong> — Desenvolvido em Python.</p>
+      <a href="https://github.com/Ruaro-dev/monitor-motores-python" target="_blank" rel="noopener noreferrer">
+        github.com/Ruaro-dev/monitor-motores-python
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById("copy-btn");
+    const codeBlock = document.getElementById("python-code");
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(codeBlock.innerText).then(() => {
+        copyBtn.textContent = "Copiado!";
+        setTimeout(() => (copyBtn.textContent = "Copiar código"), 2000);
+      });
+    });
+  </script>
+</body>
+</html>
